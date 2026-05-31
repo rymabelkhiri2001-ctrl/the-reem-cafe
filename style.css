@@ -1,0 +1,334 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #1a0f0a;
+  color: #f5f0e8;
+  font-family: 'Poppins', sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 10% 40px 10%; 
+  
+  
+  background: linear-gradient(
+    to bottom,
+    rgb(133, 109, 78) 60%,         /* Ta couleur crème opaque */
+    rgba(230, 223, 211, 0) 100% /* La même couleur qui devient 100% transparente */
+  );
+
+  position: fixed;     
+  top: 0;              
+  left: 0;             
+  width: 100%;         
+  z-index: 1000;       
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #0f0b00;
+}
+
+.nom-cafe {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #c9a84c, #f5d78e, #c9a84c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 3px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+nav ul li a {
+  color: #dfd5c6;
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+}
+
+nav ul li a:hover {
+  color: #c9a84c;
+}
+
+#hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-image: url('hero.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat; /* Évite que l'image se répète si elle est petite */
+  position: relative;
+  z-index: 1; /* Force la section à bien s'afficher */
+}
+
+#hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Le dégradé commence transparent en haut et devient opaque avec la couleur du fond en bas */
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.6) 70%,   
+    #1a0f0a 100%              
+  );
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  font-size: 18px;
+  margin-bottom: 30px;
+  color: #f5f0e8;
+}
+
+.btn {
+  background-color: #c9a84c;
+  color: #1a0f0a;
+  padding: 15px 30px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.btn:hover {
+  background-color: #f5f0e8;
+}
+
+#apropos {
+  padding: 80px 10%;
+  background-color: #1a0f0a;
+}
+
+.apropos-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 50px;
+}
+
+.apropos-text {
+  flex: 1;
+}
+
+.apropos-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  color: #c9a84c;
+  margin-bottom: 20px;
+}
+
+.apropos-text p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 15px;
+  color: #f5f0e8;
+}
+
+.apropos-image {
+  flex: 1;
+}
+
+.apropos-image img {
+  width: 100%;
+  border-radius: 20px;
+  object-fit: cover;
+  height: 400px;
+}
+
+#menu {
+  padding: 80px 10%;
+  text-align: center;
+  /* On crée un dégradé fluide en haut de la section */
+  background-image: linear-gradient(
+    to bottom,
+    #1a0f0a 0%,    /* Couleur de la section précédente (À propos) */
+    #2c1810 150px, /* Ta couleur de menu s'installe après 150px */
+    #2c1810 100%
+  );
+}
+#menu h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  color: #c9a84c;
+  margin-bottom: 50px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.menu-card {
+  background-color: #1a0f0a;
+  padding: 30px 20px;
+  border-radius: 15px;
+  transition: transform 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.menu-card:hover {
+  transform: translateY(-10px);
+}
+
+.menu-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.menu-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: #f5f0e8;
+  margin-bottom: 10px;
+}
+
+.menu-card p {
+  font-size: 14px;
+  color: #a89080;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.prix {
+  color: #c9a84c;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+footer {
+  padding: 60px 10% 20px 10%;
+  /* Le dégradé part de la couleur du menu vers la couleur sombre du footer */
+  background-image: linear-gradient(
+    to bottom,
+    #2c1810 0%,   /* Couleur de la section précédente (Menu) */
+    #0d0604 120px, /* Ta couleur de footer s'installe après 120px */
+    #0d0604 100%
+  );
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-logo img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #080600;
+}
+
+.footer-info h3,
+.footer-horaires h3 {
+  color: #c9a84c;
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.footer-info p,
+.footer-horaires p {
+  color: #a89080;
+  font-size: 14px;
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+.footer-bottom {
+  border-top: 1px solid #2c1810;
+  padding-top: 20px;
+  text-align: center;
+  color: #a89080;
+  font-size: 13px;
+}
+#stats {
+  padding: 80px 10%;
+  background-color: #1a0f0a;
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  text-align: center;
+}
+
+.stat h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 60px;
+  color: #c9a84c;
+  margin-bottom: 10px;
+}
+
+.stat p {
+  font-size: 16px;
+  color: #f5f0e8;
+}
+#btn-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: #c9a84c;
+  color: #1a0f0a;
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  font-size: 22px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 999;
+}
+
+#btn-top:hover {
+  background-color: #f5d78e;
+}
